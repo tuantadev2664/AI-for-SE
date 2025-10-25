@@ -71,12 +71,16 @@ export async function callAIAutoTaskGenerator(
   - Created: ${projectInfo.created_at}
   
   TEAM MEMBERS:
-  ${teamMembers
-    .map(
-      (m) =>
-        `- ID: ${m.id} | Name: ${m.display_name || m.email} | Role: ${m.role}`
-    )
-    .join('\n')}
+  ${
+    teamMembers?.length > 0
+      ? teamMembers
+          .map(
+            (m) =>
+              `- ID: ${m.id} | Name: ${m.display_name || m.email} | Role: ${m.role}`
+          )
+          .join('\n')
+      : 'No team members found'
+  }
   
   SPRINT PARAMETERS:
   - Duration: ${sprintParams.duration_weeks} weeks
@@ -111,7 +115,7 @@ export async function callAIAutoTaskGenerator(
         "title": "Setup project structure",
         "type": "infra",
         "estimate_pt": 5,
-        "assignee": "${teamMembers[0]?.id || null}",
+        "assignee": "${teamMembers?.length > 0 ? teamMembers[0]?.id : null}",
         "due_date": "2024-01-08",
         "project_id": "${projectInfo.id}",
         "status": "todo",
@@ -123,7 +127,7 @@ export async function callAIAutoTaskGenerator(
         "description": "Initialize project with proper folder structure and dependencies",
         "priority": "P0",
         "dependencies": [],
-        "reasoning": "Assigned to ${teamMembers[0]?.display_name || teamMembers[0]?.email} (${teamMembers[0]?.role}) based on infrastructure expertise",
+        "reasoning": "Assigned to ${teamMembers?.length > 0 ? teamMembers[0]?.display_name || teamMembers[0]?.email : 'No assignee'} (${teamMembers?.length > 0 ? teamMembers[0]?.role : 'No role'}) based on infrastructure expertise",
         "sprint_number": 1
         }
     },
